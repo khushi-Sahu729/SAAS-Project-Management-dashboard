@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Get Started with Your Workspace | Multi-Tenant SaaS</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="register.css">
+</head>
+<body>
+
+  <!-- Top Dark Navigation Bar -->
+  <header class="top-nav-bar">
+    <div class="nav-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand-link">
+          <div class="logo-box">
+            <i class="fa-solid fa-shapes"></i>
+          </div>
+          <span class="brand-title">Multi-Tenant <span class="cyan-accent">SaaS</span></span>
+        </a>
+      </div>
+
+      <nav class="center-links">
+        <a href="index.html#home" class="nav-item">Home</a>
+        <a href="index.html#features" class="nav-item">Features</a>
+        <a href="index.html#pricing" class="nav-item">Pricing</a>
+        <a href="index.html#contact" class="nav-item">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="index.html#login" class="login-link">Login</a>
+        <a href="register.html" class="btn-register active">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Provisioning Container -->
+  <main class="page-container">
+    
+    <!-- Hero Header -->
+    <div class="page-header">
+      <div class="engine-badge">
+        <span class="dot-pulse"></span> TENANT PROVISIONING ENGINE
+      </div>
+      <h1 class="page-title">Get Started with Your Workspace</h1>
+      <p class="page-subtitle">
+        Set up your organization, create your admin account, and launch your tenant environment in seconds.
+      </p>
+    </div>
+
+    <!-- Onboarding Multi-Step Card -->
+    <div class="registration-card">
+      
+      <!-- Stepper Header -->
+      <div class="stepper-header">
+        <div class="step-item completed">
+          <span class="step-circle"><i class="fa-solid fa-check"></i></span>
+          <span class="step-label">Account Details</span>
+        </div>
+        <div class="step-line active"></div>
+        <div class="step-item active">
+          <span class="step-circle">2</span>
+          <span class="step-label">Subdomain</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item">
+          <span class="step-circle">3</span>
+          <span class="step-label">Plan</span>
+        </div>
+      </div>
+
+      <form id="tenantForm" onsubmit="return false;">
+        
+        <!-- SECTION 1: Organization & Admin Account -->
+        <div class="form-section">
+          <div class="section-title">
+            <i class="fa-solid fa-building-user cyan-accent"></i>
+            <span>Organization &amp; Admin Account</span>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="input-group">
+              <label for="companyName">Company Name</label>
+              <input type="text" id="companyName" class="form-control" placeholder="Acme Corp" required>
+            </div>
+            <div class="input-group">
+              <label for="adminName">Admin Full Name</label>
+              <input type="text" id="adminName" class="form-control" placeholder="Sarah Jenkins" required>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="workEmail">Work Email</label>
+            <input type="email" id="workEmail" class="form-control" placeholder="sarah@acme.com" value="sarah@acme.com" required>
+          </div>
+
+          <div class="input-group">
+            <div class="label-row">
+              <label for="masterPassword">Master Password</label>
+              <span class="entropy-status" id="entropyText">Strong (Entropy: 84-bit)</span>
+            </div>
+            <div class="password-wrapper">
+              <input type="password" id="masterPassword" class="form-control"  required>
+              <button type="button" class="btn-toggle-eye" id="togglePassword" aria-label="Toggle password visibility">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+            <!-- 4-Stage Password Strength Meter -->
+            <div class="strength-bars">
+              <span class="bar active"></span>
+              <span class="bar active"></span>
+              <span class="bar active"></span>
+              <span class="bar active"></span>
+            </div>
+            <div class="field-hint">Meets enterprise security standard</div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- SECTION 2: Workspace Subdomain -->
+        <div class="form-section">
+          <div class="section-title">
+            <i class="fa-solid fa-link cyan-accent"></i>
+            <span>Workspace Subdomain</span>
+          </div>
+          <p class="section-guide">Your team will access their unified project tenant using this direct URL.</p>
+
+          <div class="subdomain-input-box">
+            <div class="subdomain-left">
+              <span class="subdomain-prefix">https://</span>
+              <input type="text" id="subdomainInput" class="subdomain-field" value="acme" placeholder="company-name" required>
+              <span class="subdomain-suffix">.yourapp.com</span>
+            </div>
+            <span class="availability-badge" id="availBadge">
+              <span class="avail-dot"></span> Available
+            </span>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- SECTION 3: Select Your Starting Plan -->
+        <div class="form-section">
+          <div class="section-title">
+            <i class="fa-solid fa-circle-dot cyan-accent"></i>
+            <span>Select Your Starting Plan</span>
+          </div>
+
+          <div class="tier-selection-grid">
+            
+            <!-- Tier 1: 14-Day Free Trial (Selected by default) -->
+            <label class="tier-option-card selected">
+              <input type="radio" name="tenantTier" value="trial" checked>
+              <div class="card-radio-mark"><i class="fa-solid fa-check"></i></div>
+              <div class="tier-pill-tag cyan-tag">RECOMMENDED</div>
+              <div class="tier-title">14-Day Free Trial</div>
+              <div class="tier-price">₹0 <span class="duration">/ month</span></div>
+              <ul class="tier-bullet-list">
+                <li><i class="fa-solid fa-check"></i> No credit card required</li>
+                <li><i class="fa-solid fa-check"></i> Up to 10 team seats</li>
+                <li><i class="fa-solid fa-check"></i> Full tenant feature access</li>
+              </ul>
+            </label>
+
+            <!-- Tier 2: Starter -->
+            <label class="tier-option-card">
+              <input type="radio" name="tenantTier" value="starter">
+              <div class="card-radio-mark"></div>
+              <div class="tier-pill-tag blue-tag">FOR SMALL TEAMS</div>
+              <div class="tier-title">Starter</div>
+              <div class="tier-price">₹299 <span class="duration">/ seat / month</span></div>
+              <ul class="tier-bullet-list">
+                <li><i class="fa-solid fa-check"></i> Dedicated schema per tenant</li>
+                <li><i class="fa-solid fa-check"></i> Up to 15 team members</li>
+                <li><i class="fa-solid fa-check"></i> Standard Kanban &amp; Sprints</li>
+                <li><i class="fa-solid fa-check"></i> 99.9% uptime SLA</li>
+              </ul>
+            </label>
+
+            <!-- Tier 3: Pro -->
+            <label class="tier-option-card">
+              <input type="radio" name="tenantTier" value="pro">
+              <div class="card-radio-mark"></div>
+              <div class="tier-pill-tag teal-tag">SCALING TEAMS</div>
+              <div class="tier-title">Pro</div>
+              <div class="tier-price">₹599 <span class="duration">/ seat / month</span></div>
+              <ul class="tier-bullet-list">
+                <li><i class="fa-solid fa-check"></i> Hardware AES-256 partition</li>
+                <li><i class="fa-solid fa-check"></i> Unlimited projects &amp; boards</li>
+                <li><i class="fa-solid fa-check"></i> Real-time WebSocket telemetry</li>
+                <li><i class="fa-solid fa-check"></i> 99.99% SLA guarantee</li>
+              </ul>
+            </label>
+
+            <!-- Tier 4: Enterprise -->
+            <label class="tier-option-card">
+              <input type="radio" name="tenantTier" value="enterprise">
+              <div class="card-radio-mark"></div>
+              <div class="tier-pill-tag purple-tag">AIR-GAPPED SOVEREIGN</div>
+              <div class="tier-title">Enterprise</div>
+              <div class="tier-price">₹999 <span class="duration">/ seat / month</span></div>
+              <ul class="tier-bullet-list">
+                <li><i class="fa-solid fa-check"></i> Air-gapped database isolation</li>
+                <li><i class="fa-solid fa-check"></i> Custom subdomain &amp; SSO/SAML</li>
+                <li><i class="fa-solid fa-check"></i> Dedicated VPC peering</li>
+                <li><i class="fa-solid fa-check"></i> 24/7 dedicated SRE team</li>
+              </ul>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-deploy" id="deployBtn">
+          Deploy Workspace &amp; Launch Admin Console <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <div class="card-bottom-login">
+          Already have an account? <a href="index.html#login" class="cyan-link">Log in here</a>
+        </div>
+
+        <div class="security-guarantee-note">
+          <i class="fa-solid fa-shield-halved cyan-accent"></i>
+          <span>Enterprise-grade encryption, SOC-2 compliant, instant setup.</span>
+        </div>
+
+      </form>
+
+    </div>
+  </main>
+
+  <!-- Dark Footer -->
+  <footer class="footer-bar">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <strong>Multi-Tenant SaaS Project Management System</strong>
+        <p>&copy; 2026 Multi-Tenant SaaS System. All rights reserved. Cryptographically isolated cloud infrastructure.</p>
+      </div>
+      <div class="footer-right">
+        <a href="#">Security Architecture</a>
+        <a href="#">Compliance &amp; SOC2</a>
+        <a href="#">API Status</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Documentation</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="register.js"></script>
+</body>
+</html>

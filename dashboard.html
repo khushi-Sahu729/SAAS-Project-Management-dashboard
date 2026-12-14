@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Alpha Workspace | Multi-Tenant SaaS Project Management System</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+  <!-- Floating Navigation -->
+  <div class="floating-header-wrapper">
+    <header class="top-nav-pill">
+      <div class="brand-group">
+        <button class="mobile-toggle-btn" id="mobileMenuBtn" aria-label="Toggle Sidebar">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="logo-box-pill">
+          <i class="fa-solid fa-shapes"></i>
+        </div>
+        <div class="brand-title-wrap">
+          <span class="brand-title-text">Multi-Tenant <span class="cyan-accent">SaaS</span></span>
+          <span class="version-badge">V 4.09 x86</span>
+        </div>
+      </div>
+
+      <nav class="center-links">
+        <a href="index.html#home" class="pill-nav-item">Home</a>
+        <a href="index.html#features" class="pill-nav-item">Features</a>
+        <a href="index.html#pricing" class="pill-nav-item">Pricing</a>
+        <a href="index.html#contact" class="pill-nav-item">Contact</a>
+      </nav>
+
+      <div class="nav-actions-pill">
+        <div class="cluster-status-chip">
+          <span class="status-pulse-green"></span>
+          <span>Cluster Status: <strong>Operational</strong></span>
+        </div>
+        <a href="login.html" class="pill-login-link" id="logoutBtn">Logout</a>
+      </div>
+    </header>
+  </div>
+
+  <div class="dashboard-layout">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar-dark" id="appSidebar">
+      <div class="workspace-picker">
+        <div class="workspace-avatar">α</div>
+        <div class="workspace-details">
+          <span class="workspace-name" id="sidebarTenantName">Alpha Workspace</span>
+          <span class="workspace-tier"><span class="pulse-green"></span> ENTERPRISE TIER</span>
+        </div>
+        <button class="btn-picker-arrow" aria-label="Workspace Dropdown">
+          <i class="fa-solid fa-up-down"></i>
+        </button>
+      </div>
+
+      <button class="btn-sidebar-create open-project-modal">
+        <i class="fa-solid fa-plus"></i> New Project
+      </button>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-tab active" data-view="homeView">
+          <i class="fa-solid fa-house"></i>
+          <span>Home</span>
+        </a>
+        <a href="#" class="nav-tab" data-view="boardView">
+          <i class="fa-solid fa-table-columns"></i>
+          <span>Kanban Board</span>
+          <span class="counter-badge" id="sidebarTaskBadge">0</span>
+        </a>
+        <a href="#" class="nav-tab" data-view="projectsView">
+          <i class="fa-regular fa-folder"></i>
+          <span>Projects</span>
+          <span class="counter-badge" id="sidebarProjectBadge">0</span>
+        </a>
+
+        <!-- Project Analysis Tab -->
+        <a href="#" class="nav-tab" data-view="analysisView">
+          <i class="fa-solid fa-chart-pie cyan-accent"></i>
+          <span>Project Analysis</span>
+        </a>
+
+        <a href="#" class="nav-tab" data-view="filesView">
+          <i class="fa-solid fa-paperclip cyan-accent"></i>
+          <span>Files Repository</span>
+          <span class="counter-badge" id="sidebarFilesBadge">0</span>
+        </a>
+        <a href="#" class="nav-tab" data-view="employeesView">
+          <i class="fa-solid fa-id-card"></i>
+          <span>Employees</span>
+          <span class="counter-badge" id="sidebarEmployeeBadge">0</span>
+        </a>
+        <a href="#" class="nav-tab" data-view="meetingsView">
+          <i class="fa-solid fa-video cyan-accent"></i>
+          <span>Video Meetings</span>
+          <span class="counter-badge">LIVE</span>
+        </a>
+        <a href="#" class="nav-tab" data-view="settingsView">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#" class="help-link" id="helpBtn">
+          <i class="fa-regular fa-circle-question"></i>
+          <span>Help &amp; Support</span>
+        </a>
+        <div class="switch-workspace-box" id="switchWorkspaceBtn">
+          <div class="switch-icon">CW</div>
+          <div class="switch-info">
+            <span class="switch-title">Switch Workspace</span>
+            <span class="switch-sub">2 active nodes</span>
+          </div>
+          <i class="fa-solid fa-arrow-right-arrow-left switch-arrow"></i>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Canvas -->
+    <main class="main-canvas">
+      <div class="workspace-subnav">
+        <div class="breadcrumbs">
+          <span class="crumb-parent">Company Alpha</span>
+          <i class="fa-solid fa-chevron-right crumb-sep"></i>
+          <span class="crumb-current" id="currentBreadcrumb">Workspace Overview</span>
+        </div>
+
+        <div class="subnav-actions">
+          <div class="search-input-wrapper">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="dashboardSearch" placeholder="Search projects, tasks, or files..." class="search-field">
+          </div>
+
+          <button class="btn-create-task open-task-modal">
+            <i class="fa-solid fa-plus"></i> Create Task
+          </button>
+
+          <button class="icon-round-btn btn-quick-file" id="btnQuickUploadNav" title="Upload Document / File">
+            <i class="fa-solid fa-paperclip"></i>
+          </button>
+
+          <button class="btn-instant-meet" id="btnQuickMeeting">
+            <i class="fa-solid fa-video"></i> Start Meeting
+          </button>
+
+          <button class="icon-round-btn" aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notif-dot"></span>
+          </button>
+
+          <div class="user-profile-menu">
+            <div class="user-avatar-circle">AV</div>
+            <div class="user-meta">
+              <span class="user-name">Alex Vance</span>
+              <span class="user-role">Operations Director</span>
+            </div>
+            <i class="fa-solid fa-chevron-down user-dropdown-caret"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 1: HOME OVERVIEW -->
+      <section class="view-panel active" id="homeView">
+        <div class="welcome-row">
+          <div class="welcome-copy">
+            <div class="welcome-headline-group">
+              <h1 class="welcome-title">Welcome,<br>Alex</h1>
+              <div class="tenant-isolation-pill">
+                <span class="pill-dot"></span> Tenant: <strong id="welcomeTenantId">alpha-workspace</strong> (Isolated)
+              </div>
+            </div>
+            <p class="welcome-subtitle">Executive overview &amp; real-time telemetry across workspace projects</p>
+          </div>
+
+          <div class="welcome-controls">
+            <div class="welcome-cta-buttons">
+              <button class="btn-blue-project open-project-modal">
+                <i class="fa-solid fa-plus"></i> New Project
+              </button>
+              <button class="btn-purple-task open-task-modal">
+                <i class="fa-solid fa-plus"></i> New Task
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metrics Grid -->
+        <div class="metrics-grid">
+          <div class="metric-card card-3d">
+            <div class="card-inner-3d">
+              <div class="metric-header">
+                <span class="metric-title-tag">TOTAL PROJECTS</span>
+                <div class="metric-icon-box cyan-soft"><i class="fa-regular fa-folder"></i></div>
+              </div>
+              <div class="metric-big-num" id="metricTotalProjects">0</div>
+              <div class="metric-status-footer cyan-status" id="metricProjectsDesc">
+                <span class="metric-dot"></span> Synchronized
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-card card-3d">
+            <div class="card-inner-3d">
+              <div class="metric-header">
+                <span class="metric-title-tag">ACTIVE TASKS</span>
+                <div class="metric-icon-box teal-soft"><i class="fa-solid fa-list-check"></i></div>
+              </div>
+              <div class="metric-big-num" id="metricActiveTasks">0</div>
+              <div class="metric-status-footer teal-status" id="metricTasksDesc">
+                <span class="metric-dot"></span> In flight
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-card card-3d">
+            <div class="card-inner-3d">
+              <div class="metric-header">
+                <span class="metric-title-tag">ATTACHED FILES</span>
+                <div class="metric-icon-box purple-soft"><i class="fa-solid fa-paperclip"></i></div>
+              </div>
+              <div class="metric-big-num" id="metricTotalFiles">0</div>
+              <div class="metric-status-footer purple-status">
+                <span class="metric-dot"></span> Click icon to manage
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-card card-3d">
+            <div class="card-inner-3d">
+              <div class="metric-header">
+                <span class="metric-title-tag">ACTIVE EMPLOYEES</span>
+                <div class="metric-icon-box red-soft"><i class="fa-solid fa-user-group"></i></div>
+              </div>
+              <div class="metric-big-num" id="metricTotalEmployees">0</div>
+              <div class="metric-status-footer red-status">
+                <span class="metric-dot"></span> RBAC Active
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-Column Panels -->
+        <div class="overview-body-grid">
+          <div class="white-panel">
+            <div class="panel-header">
+              <div class="panel-title-area">
+                <h2 class="panel-title">Active Projects</h2>
+                <span class="sprint-status-pill" id="sprintsPill">0 Active</span>
+              </div>
+              <div class="panel-controls">
+                <button class="btn-panel-primary-add open-project-modal"><i class="fa-solid fa-plus"></i> New Project</button>
+              </div>
+            </div>
+            <p class="panel-description">Tenant-partitioned projects and sprint deliverables. Click on any paperclip icon to add or remove files.</p>
+
+            <div class="empty-state-card" id="emptyProjectState">
+              <div class="empty-icon-circle"><i class="fa-solid fa-folder-open"></i></div>
+              <h3 class="empty-title">No active projects yet</h3>
+              <p class="empty-sub">Create your first isolated project to begin sprint tracking.</p>
+              <button class="btn-primary-launch open-project-modal"><i class="fa-solid fa-plus"></i> Create Project</button>
+            </div>
+
+            <div class="dynamic-project-list" id="projectListContainer" style="display: none;"></div>
+          </div>
+
+          <!-- Live Activity Feed -->
+          <div class="white-panel">
+            <div class="feed-header">
+              <div class="feed-title-wrap">
+                <span class="live-cyan-indicator"></span>
+                <h2 class="panel-title">Live Activity Feed</h2>
+              </div>
+            </div>
+            <div class="feed-empty-container" id="feedEmptyState">
+              <div class="bell-empty-avatar"><i class="fa-regular fa-bell"></i></div>
+              <h4 class="feed-empty-title">No recent activity</h4>
+              <p class="feed-empty-desc">Actions on projects, tasks, and files will stream here.</p>
+            </div>
+            <div class="dynamic-feed-stream" id="feedStreamContainer" style="display: none;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: KANBAN BOARD -->
+      <section class="view-panel" id="boardView">
+        <div class="white-panel">
+          <div class="panel-header">
+            <div class="panel-title-area">
+              <h2 class="panel-title">Task Pipeline &amp; Kanban Board</h2>
+              <span class="sprint-status-pill">Interactive HTML5 Drag-and-Drop</span>
+            </div>
+            <button class="btn-panel-primary-add open-task-modal"><i class="fa-solid fa-plus"></i> New Task</button>
+          </div>
+          <p class="panel-description">Drag cards between columns to update status. Click on the paperclip icon on any task card to add or delete attachments.</p>
+
+          <div class="kanban-board-container">
+            <div class="kanban-column" data-status="To Do">
+              <div class="column-header">
+                <div class="col-title-wrap">
+                  <span class="col-dot yellow-dot"></span>
+                  <h3>To Do</h3>
+                </div>
+                <span class="col-count" id="count-todo">0</span>
+              </div>
+              <div class="kanban-drop-zone" id="zone-todo"></div>
+            </div>
+
+            <div class="kanban-column" data-status="In Progress">
+              <div class="column-header">
+                <div class="col-title-wrap">
+                  <span class="col-dot cyan-dot"></span>
+                  <h3>In Progress</h3>
+                </div>
+                <span class="col-count" id="count-inprogress">0</span>
+              </div>
+              <div class="kanban-drop-zone" id="zone-inprogress"></div>
+            </div>
+
+            <div class="kanban-column" data-status="Under Review">
+              <div class="column-header">
+                <div class="col-title-wrap">
+                  <span class="col-dot purple-dot"></span>
+                  <h3>Under Review</h3>
+                </div>
+                <span class="col-count" id="count-underreview">0</span>
+              </div>
+              <div class="kanban-drop-zone" id="zone-underreview"></div>
+            </div>
+
+            <div class="kanban-column" data-status="Completed">
+              <div class="column-header">
+                <div class="col-title-wrap">
+                  <span class="col-dot green-dot"></span>
+                  <h3>Completed</h3>
+                </div>
+                <span class="col-count" id="count-completed">0</span>
+              </div>
+              <div class="kanban-drop-zone" id="zone-completed"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: PROJECTS VIEW -->
+      <section class="view-panel" id="projectsView">
+        <div class="white-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">All Workspace Projects</h2>
+            <button class="btn-panel-primary-add open-project-modal"><i class="fa-solid fa-plus"></i> New Project</button>
+          </div>
+          <div id="fullProjectsViewContainer"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: PROJECT ANALYSIS VIEW -->
+      <section class="view-panel" id="analysisView">
+        <div class="welcome-row">
+          <div class="welcome-copy">
+            <div class="welcome-headline-group">
+              <h1 class="welcome-title">Project Analysis &amp; Telemetry</h1>
+            </div>
+            <p class="welcome-subtitle">In-depth sprint velocity trends, workload distribution, and resource telemetry.</p>
+          </div>
+        </div>
+
+        <!-- Analysis Metrics Grid -->
+        <div class="metrics-grid">
+          <div class="metric-card card-3d">
+            <div class="card-inner-3d">
+              <div class="metric-header">
+                <span class="metric-title-tag">AVERAGE VELOCITY</span>
+                <div class="metric-icon-box cyan-soft"><i class="fa-solid fa-bolt"></i></div>
+              </div>
+              <div class="metric-big-num">52.8 pts</div>
+              <div class="metric-status-footer cyan-status"><span class="metric-dot"></span> +18% productivity increase</div>
+            </div>
+          </div>
+
+          <div class="metric-card card-3d">
+            <div class="card-inner-3d">
+              <div class="metric-header">
+                <span class="metric-title-tag">ON-TIME DELIVERY</span>
+                <div class="metric-icon-box teal-soft"><i class="fa-solid fa-chart-pie"></i></div>
+              </div>
+              <div class="metric-big-num">96.4%</div>
+              <div class="metric-status-footer teal-status"><span class="metric-dot"></span> Exceeds SLA threshold</div>
+            </div>
+          </div>
+
+          <div class="metric-card card-3d">
+            <div class="card-inner-3d">
+              <div class="metric-header">
+                <span class="metric-title-tag">BUG RESOLUTION</span>
+                <div class="metric-icon-box purple-soft"><i class="fa-solid fa-gauge-high"></i></div>
+              </div>
+              <div class="metric-big-num">4.2 hrs</div>
+              <div class="metric-status-footer purple-status"><span class="metric-dot"></span> -1.5 hrs faster than avg</div>
+            </div>
+          </div>
+
+          <div class="metric-card card-3d">
+            <div class="card-inner-3d">
+              <div class="metric-header">
+                <span class="metric-title-tag">SHARD HEALTH</span>
+                <div class="metric-icon-box red-soft"><i class="fa-solid fa-server"></i></div>
+              </div>
+              <div class="metric-big-num text-green">99.99%</div>
+              <div class="metric-status-footer red-status"><span class="metric-dot"></span> Zero latency degradation</div>
+            </div>
+          </div>
+        </div> 
+
+        <!-- Analysis Charts Grid -->
+        <div class="overview-body-grid">
+          <div class="white-panel">
+            <div class="panel-header">
+              <div class="panel-title-area">
+                <h2 class="panel-title">Sprint Velocity &amp; Burn-Down Trend</h2>
+                <span class="sprint-status-pill">Last 5 Sprints</span>
+              </div>
+            </div>
+            <p class="panel-description">Committed story points compared against successfully closed tickets.</p>
+            
+            <div class="chart-container-mock">
+              <div class="chart-bars-group">
+                <div class="bar-col"><span>Sprint 1</span><div class="bar-fill" style="height: 55%;"></div></div>
+                <div class="bar-col"><span>Sprint 2</span><div class="bar-fill" style="height: 70%;"></div></div>
+                <div class="bar-col"><span>Sprint 3</span><div class="bar-fill" style="height: 65%;"></div></div>
+                <div class="bar-col"><span>Sprint 4</span><div class="bar-fill" style="height: 85%;"></div></div>
+                <div class="bar-col"><span>Sprint 5</span><div class="bar-fill active" style="height: 95%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="white-panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Resource &amp; Department Allocation</h2>
+            </div>
+            <p class="panel-description">Workload breakdown across cross-functional engineering pods.</p>
+
+            <div class="workload-list">
+              <div class="workload-item">
+                <div class="wl-info"><span>Backend Architecture &amp; HSM</span><strong>45%</strong></div>
+                <div class="progress-track"><div class="progress-bar" style="width: 45%; background: #00d2ff;"></div></div>
+              </div>
+              <div class="workload-item">
+                <div class="wl-info"><span>Frontend 3D UI &amp; Components</span><strong>30%</strong></div>
+                <div class="progress-track"><div class="progress-bar" style="width: 30%; background: #7c3aed;"></div></div>
+              </div>
+              <div class="workload-item">
+                <div class="wl-info"><span>Database Sharding &amp; Indexing</span><strong>15%</strong></div>
+                <div class="progress-track"><div class="progress-bar" style="width: 15%; background: #10b981;"></div></div>
+              </div>
+              <div class="workload-item">
+                <div class="wl-info"><span>SecOps &amp; Compliance Audits</span><strong>10%</strong></div>
+                <div class="progress-track"><div class="progress-bar" style="width: 10%; background: #f43f5e;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: FILES REPOSITORY --> 
+      <section class="view-panel" id="filesView">
+        <div class="white-panel">
+          <div class="panel-header">
+            <div class="panel-title-area">
+              <h2 class="panel-title">Workspace File &amp; Document Repository</h2>
+              <span class="sprint-status-pill" id="fileCountPill">0 Files Stored</span>
+            </div>
+            <button class="btn-panel-primary-add" id="btnDirectUploadFile">
+              <i class="fa-solid fa-cloud-arrow-up"></i> Upload Document
+            </button>
+          </div>
+          <p class="panel-description">Manage all architectural diagrams, specs, and logs attached to workspace projects and tasks.</p>
+
+          <div class="employee-table-box">
+            <table class="simple-app-table" id="dashboardFilesTable">
+              <thead>
+                <tr>
+                  <th>File Name</th>
+                  <th>Associated Target</th>
+                  <th>Category</th>
+                  <th>File Size</th>
+                  <th>Upload Date</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="dashboardFilesTableBody"></tbody>
+            </table>
+
+            <div class="empty-state-card" id="emptyFilesState" style="display: none; margin-top: 16px;">
+              <div class="empty-icon-circle"><i class="fa-solid fa-folder-open"></i></div>
+              <h3 class="empty-title">No documents uploaded</h3>
+              <p class="empty-sub">Attach files directly using the paperclip symbols or upload here.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: EMPLOYEES VIEW -->
+      <section class="view-panel" id="employeesView">
+        <div class="white-panel">
+          <div class="panel-header">
+            <div class="panel-title-area">
+              <h2 class="panel-title">Employee Directory &amp; RBAC Access</h2>
+              <span class="sprint-status-pill" id="employeeCountPill">0 Members</span>
+            </div>
+            <button class="btn-panel-primary-add" id="openEmployeeModalBtn">
+              <i class="fa-solid fa-user-plus"></i> Add Employee
+            </button>
+          </div>
+          <p class="panel-description">Review, add, or delete provisioned employee identities and security access levels.</p>
+
+          <div class="employee-table-box">
+            <table class="simple-app-table" id="dashboardEmployeeTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Tenant ID</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="dashboardEmployeeTableBody"></tbody>
+            </table>
+
+            <div class="empty-state-card" id="emptyEmployeeState" style="display: none; margin-top: 16px;">
+              <div class="empty-icon-circle"><i class="fa-solid fa-users-slash"></i></div>
+              <h3 class="empty-title">No employees found</h3>
+              <p class="empty-sub">Add employees to provision their tenant accounts.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 7: VIDEO MEETINGS -->
+      <section class="view-panel" id="meetingsView">
+        <div class="white-panel">
+          <div class="panel-header">
+            <div class="panel-title-area">
+              <h2 class="panel-title">Encrypted Video Conference Rooms</h2>
+              <span class="sprint-status-pill"><i class="fa-solid fa-lock"></i> WebRTC AES-256 Air-Gapped</span>
+            </div>
+            <button class="btn-panel-primary-add" id="btnGenerateMeeting">
+              <i class="fa-solid fa-plus"></i> Create Instant Room
+            </button>
+          </div>
+          <p class="panel-description">Generate secure multi-tenant meeting links, schedule architectural syncs, and invite engineers.</p>
+
+          <div class="meeting-link-banner" id="meetingLinkBanner">
+            <div class="banner-info-left">
+              <div class="banner-icon-circle"><i class="fa-solid fa-link cyan-accent"></i></div>
+              <div class="banner-text">
+                <strong id="activeMeetingRoomTitle">Sprint Sync #097 - Live Channel</strong>
+                <span class="meeting-url-text" id="activeMeetingUrl">https://meet.yourapp.com/alpha-sprint-4029</span>
+              </div>
+            </div>
+            <div class="banner-actions-right">
+              <button class="btn-copy-link" id="btnCopyMeetingLink" title="Copy Meeting Link">
+                <i class="fa-regular fa-copy"></i> Copy Link
+              </button>
+              <button class="btn-join-live" id="btnJoinLiveCall">
+                <i class="fa-solid fa-video"></i> Join Live Call
+              </button>
+            </div>
+          </div>
+
+          <div class="meetings-grid">
+            <div class="meeting-card">
+              <div class="meeting-card-top">
+                <span class="status-live-chip"><span class="pulse-green"></span> Live Now</span>
+                <span class="meeting-time-tag">Ongoing</span>
+              </div>
+              <h3 class="meeting-card-title">Daily Architectural Standup</h3>
+              <p class="meeting-card-desc">Reviewing WebSocket handshake and zero cross-tenant query policies.</p>
+              <div class="meeting-card-footer">
+                <div class="meeting-attendees">
+                  <span class="avatar-tag">AV</span>
+                  <span class="avatar-tag">SJ</span>
+                  <span class="avatar-tag">+2</span>
+                </div>
+                <button class="btn-card-join" onclick="launchVideoRoom('Daily Architectural Standup', 'https://meet.yourapp.com/standup-daily')">
+                  Join Room
+                </button>
+              </div>
+            </div>
+
+            <div class="meeting-card">
+              <div class="meeting-card-top">
+                <span class="status-scheduled-chip"><i class="fa-regular fa-calendar"></i> Scheduled</span>
+                <span class="meeting-time-tag">Today, 4:30 PM</span>
+              </div>
+              <h3 class="meeting-card-title">Sprint 4 Retro &amp; Performance Review</h3>
+              <p class="meeting-card-desc">Sub-second Redis keyspace benchmarks and SOC2 checklist walk-through.</p>
+              <div class="meeting-card-footer">
+                <div class="meeting-attendees">
+                  <span class="avatar-tag">MK</span>
+                  <span class="avatar-tag">AV</span>
+                </div>
+                <button class="btn-card-copy" onclick="copyPresetLink('https://meet.yourapp.com/alpha-retro-sprint4')">
+                  <i class="fa-regular fa-copy"></i> Copy Link
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 8: SETTINGS & GOVERNANCE -->
+      <section class="view-panel" id="settingsView">
+        <div class="white-panel settings-main-panel">
+          <div class="panel-header">
+            <div class="panel-title-area">
+              <h2 class="panel-title">Workspace Settings &amp; Governance</h2>
+              <span class="sprint-status-pill">Tenant Isolation Active</span>
+            </div>
+            <div class="panel-controls">
+              <button class="btn-panel-primary-add" id="btnSaveAllSettings">
+                <i class="fa-solid fa-floppy-disk"></i> Save Settings
+              </button>
+            </div>
+          </div>
+          <p class="panel-description">Manage tenant partition routing, security policies, API webhooks, and subscription quotas.</p>
+
+          <div class="settings-subnav-chips">
+            <button class="settings-chip active" data-settings-tab="general">
+              <i class="fa-solid fa-building"></i> General &amp; Isolation
+            </button>
+            <button class="settings-chip" data-settings-tab="security">
+              <i class="fa-solid fa-shield-halved"></i> Security &amp; 2FA
+            </button>
+            <button class="settings-chip" data-settings-tab="notifications">
+              <i class="fa-solid fa-bell"></i> Alerts &amp; Telemetry
+            </button>
+            <button class="settings-chip" data-settings-tab="quotas">
+              <i class="fa-solid fa-server"></i> Storage &amp; Quotas
+            </button>
+          </div>
+
+          <div class="settings-tab-content active" id="settings-general">
+            <div class="settings-card-grid">
+              <div class="settings-card">
+                <div class="settings-card-header">
+                  <i class="fa-solid fa-globe cyan-accent"></i>
+                  <h3>Tenant Domain &amp; Namespace</h3>
+                </div>
+                <div class="settings-form-row">
+                  <label for="settingTenantDomain">Tenant Subdomain</label>
+                  <div class="input-with-adornment">
+                    <input type="text" id="settingTenantDomain" class="setting-input" value="alpha">
+                    <span class="adornment-text">.yourapp.com</span>
+                  </div>
+                </div>
+                <div class="settings-form-row">
+                  <label for="settingWorkspaceName">Workspace Display Name</label>
+                  <input type="text" id="settingWorkspaceName" class="setting-input" value="Alpha Workspace">
+                </div>
+                <div class="settings-form-row">
+                  <label for="settingDatabaseMode">Database Isolation Mode</label>
+                  <input type="text" id="settingDatabaseMode" class="setting-input" value="Dedicated Hardware AES-256 Partition" readonly>
+                </div>
+              </div>
+
+              <div class="settings-card">
+                <div class="settings-card-header">
+                  <i class="fa-solid fa-network-wired cyan-accent"></i>
+                  <h3>Regional Routing &amp; Cluster</h3>
+                </div>
+                <div class="settings-form-row">
+                  <label for="settingAwsRegion">Primary Shard Region</label>
+                  <select id="settingAwsRegion" class="setting-select">
+                    <option value="us-east-1" selected>us-east-1 (N. Virginia)</option>
+                    <option value="eu-central-1">eu-central-1 (Frankfurt)</option>
+                    <option value="ap-south-1">ap-south-1 (Mumbai)</option>
+                  </select>
+                </div>
+                <div class="settings-form-row">
+                  <label for="settingTimezone">Workspace Timezone</label>
+                  <select id="settingTimezone" class="setting-select">
+                    <option value="UTC-5">UTC-05:00 Eastern Time (US &amp; Canada)</option>
+                    <option value="UTC+0">UTC+00:00 GMT / London</option>
+                    <option value="UTC+5:30" selected>UTC+05:30 Asia / Kolkata (IST)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-tab-content" id="settings-security">
+            <div class="settings-card-grid">
+              <div class="settings-card">
+                <div class="settings-card-header">
+                  <i class="fa-solid fa-lock cyan-accent"></i>
+                  <h3>Authentication &amp; Access Controls</h3>
+                </div>
+                <div class="settings-toggle-row">
+                  <div class="toggle-copy">
+                    <strong>Enforce 2FA / FIDO2 for all members</strong>
+                    <span>Mandatory hardware key or TOTP prompt on authentication.</span>
+                  </div>
+                  <label class="switch-toggle">
+                    <input type="checkbox" id="toggleMfa" checked>
+                    <span class="slider-round"></span>
+                  </label>
+                </div>
+                <div class="settings-toggle-row">
+                  <div class="toggle-copy">
+                    <strong>Strict Air-Gap Session Expiry</strong>
+                    <span>Force re-authentication after 60 minutes of inactivity.</span>
+                  </div>
+                  <label class="switch-toggle">
+                    <input type="checkbox" id="toggleStrictSession" checked>
+                    <span class="slider-round"></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="settings-card">
+                <div class="settings-card-header">
+                  <i class="fa-solid fa-key cyan-accent"></i>
+                  <h3>Cryptographic Key Rotation</h3>
+                </div>
+                <p class="card-caption">All project milestones, tasks, and telemetry data are encrypted at rest with hardware partition keys.</p>
+                <div class="settings-form-row">
+                  <label>Current Partition Key Hash</label>
+                  <input type="text" class="setting-input mono-font" value="0x7f9a8820c4e...[ACTIVE]" readonly>
+                </div>
+                <button type="button" class="btn-rotate-key" id="btnRotateKey">
+                  <i class="fa-solid fa-arrows-rotate"></i> Rotate Encryption Key
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-tab-content" id="settings-notifications">
+            <div class="settings-card-grid">
+              <div class="settings-card">
+                <div class="settings-card-header">
+                  <i class="fa-solid fa-satellite-dish cyan-accent"></i>
+                  <h3>Webhook &amp; WebSocket Endpoints</h3>
+                </div>
+                <div class="settings-form-row">
+                  <label for="settingWebhookUrl">Outbound Webhook Endpoint</label>
+                  <input type="url" id="settingWebhookUrl" class="setting-input" value="https://api.acme.corp/webhooks/alpha-events">
+                </div>
+                <div class="settings-toggle-row">
+                  <div class="toggle-copy">
+                    <strong>Sub-second WebSocket Task Sync</strong>
+                    <span>Broadcast task drag-and-drop state changes instantaneously.</span>
+                  </div>
+                  <label class="switch-toggle">
+                    <input type="checkbox" id="toggleWsSync" checked>
+                    <span class="slider-round"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-tab-content" id="settings-quotas">
+            <div class="settings-card-grid">
+              <div class="settings-card">
+                <div class="settings-card-header">
+                  <i class="fa-solid fa-chart-pie cyan-accent"></i>
+                  <h3>Resource Quotas &amp; Shard Usage</h3>
+                </div>
+                <div class="quota-progress-group">
+                  <div class="quota-meta">
+                    <span>PostgreSQL Database Partition</span>
+                    <strong>42.8 GB / 100 GB (42.8%)</strong>
+                  </div>
+                  <div class="quota-bar-bg"><div class="quota-bar-fill fill-cyan" style="width: 42.8%;"></div></div>
+                </div>
+                <div class="quota-progress-group">
+                  <div class="quota-meta">
+                    <span>Active Member Seats</span>
+                    <strong id="settingQuotaSeats">3 / 50 Allocated</strong>
+                  </div>
+                  <div class="quota-bar-bg"><div class="quota-bar-fill fill-purple" style="width: 6%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL 1: CREATE PROJECT -->
+  <div class="modal-overlay" id="projectModal">
+    <div class="modal-box modal-sprint-task">
+      <div class="sprint-modal-header">
+        <h3 class="sprint-modal-title">
+          <i class="fa-regular fa-folder cyan-plus-icon"></i> Create New Project
+        </h3>
+        <button class="btn-sprint-close btn-close-modal" aria-label="Close Modal">&times;</button>
+      </div>
+
+      <form id="newProjectForm">
+        <div class="sprint-form-group">
+          <label for="projName">PROJECT NAME / REPOSITORY</label>
+          <input type="text" id="projName" class="sprint-input" placeholder="e.g. Distributed Cache Synchronization" required>
+        </div>
+
+        <div class="sprint-form-group">
+          <label for="projDesc">DESCRIPTION / OBJECTIVE</label>
+          <textarea id="projDesc" class="sprint-input sprint-textarea" rows="3" placeholder="Milestones and delivery objectives..."></textarea>
+        </div>
+
+        <div class="sprint-form-row">
+          <div class="sprint-form-group">
+            <label for="projPriority">PRIORITY TIER</label>
+            <select id="projPriority" class="sprint-select">
+              <option value="High Priority" selected>HIGH PRIORITY</option>
+              <option value="Medium Priority">MEDIUM PRIORITY</option>
+              <option value="Low Priority">LOW PRIORITY</option>
+            </select>
+          </div>
+
+          <div class="sprint-form-group">
+            <label for="projDeadline">TARGET DEADLINE</label>
+            <input type="date" id="projDeadline" class="sprint-input date-input-theme" value="2026-11-15" required>
+          </div>
+        </div>
+
+        <div class="sprint-form-group">
+          <label>ATTACH FILES &amp; SPECIFICATIONS</label>
+          <div class="file-drop-zone" id="projFileDropZone">
+            <input type="file" id="projFileInput" class="file-hidden-input" multiple>
+            <i class="fa-solid fa-cloud-arrow-up file-drop-icon"></i>
+            <span class="file-drop-title">Click to upload project files or drag &amp; drop</span>
+            <span class="file-drop-sub">PDF, SQL, ZIP, DOCX &bull; Stored in encrypted bucket</span>
+            <div class="file-selected-list" id="projSelectedFilesList"></div>
+          </div>
+        </div>
+
+        <div class="sprint-modal-actions">
+          <button type="button" class="btn-sprint-cancel btn-modal-cancel">Cancel</button>
+          <button type="submit" class="btn-sprint-dispatch">Create Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CREATE SPRINT TASK -->
+  <div class="modal-overlay" id="taskModal">
+    <div class="modal-box modal-sprint-task">
+      <div class="sprint-modal-header">
+        <h3 class="sprint-modal-title">
+          <i class="fa-solid fa-plus cyan-plus-icon"></i> Create New Sprint Task
+        </h3>
+        <button class="btn-sprint-close btn-close-modal" aria-label="Close Modal">&times;</button>
+      </div>
+
+      <form id="newTaskForm">
+        <div class="sprint-form-group">
+          <label for="taskName">TASK TITLE / OPERATION</label>
+          <input type="text" id="taskName" class="sprint-input" placeholder="e.g. Implement AES Key Rotation HSM Cron" required>
+        </div>
+
+        <div class="sprint-form-row">
+          <div class="sprint-form-group">
+            <label for="taskStatus">SPRINT COLUMN</label>
+            <select id="taskStatus" class="sprint-select">
+              <option value="To Do" selected>To Do</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+
+          <div class="sprint-form-group">
+            <label for="taskPriority">PRIORITY TIER</label>
+            <select id="taskPriority" class="sprint-select">
+              <option value="High Priority" selected>HIGH PRIORITY</option>
+              <option value="Medium Priority">MEDIUM PRIORITY</option>
+              <option value="Low Priority">LOW PRIORITY</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sprint-form-row">
+          <div class="sprint-form-group">
+            <label for="taskKey">SPRINT KEY / IDENTIFIER</label>
+            <input type="text" id="taskKey" class="sprint-input" placeholder="e.g. SEC-402">
+          </div>
+
+          <div class="sprint-form-group">
+            <label for="taskDeadline">TARGET DEADLINE</label>
+            <input type="date" id="taskDeadline" class="sprint-input date-input-theme" value="2026-10-16">
+          </div>
+        </div>
+
+        <div class="sprint-form-group">
+          <label for="taskAssignee">ENGINEER ASSIGNEE</label>
+          <input type="text" id="taskAssignee" class="sprint-input" value="Alex Vance" required>
+        </div>
+
+        <select id="taskProject" style="display: none;">
+          <option value="Core Architecture HSM" selected>Core Architecture HSM</option>
+        </select>
+
+        <div class="sprint-form-group">
+          <label>TASK ATTACHMENTS &amp; LOGS</label>
+          <div class="file-drop-zone" id="taskFileDropZone">
+            <input type="file" id="taskFileInput" class="file-hidden-input" multiple>
+            <i class="fa-solid fa-paperclip file-drop-icon"></i>
+            <span class="file-drop-title">Attach error logs, architecture diagrams, or patches</span>
+            <span class="file-drop-sub">PNG, JPG, PDF, TXT, LOG &bull; Securely bounded</span>
+            <div class="file-selected-list" id="taskSelectedFilesList"></div>
+          </div>
+        </div>
+
+        <div class="sprint-modal-actions">
+          <button type="button" class="btn-sprint-cancel btn-modal-cancel">Cancel</button>
+          <button type="submit" class="btn-sprint-dispatch">Dispatch Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: DIRECT FILE UPLOAD MODAL -->
+  <div class="modal-overlay" id="directUploadModal">
+    <div class="modal-box modal-sprint-task">
+      <div class="sprint-modal-header">
+        <h3 class="sprint-modal-title">
+          <i class="fa-solid fa-cloud-arrow-up cyan-plus-icon"></i> Upload Workspace Document
+        </h3>
+        <button class="btn-sprint-close btn-close-modal">&times;</button>
+      </div>
+
+      <form id="directUploadForm">
+        <div class="sprint-form-group">
+          <label for="uploadAssociateSelect">ASSOCIATE TO PROJECT OR TASK</label>
+          <select id="uploadAssociateSelect" class="sprint-select">
+            <option value="General Workspace">General Workspace (Global)</option>
+          </select>
+        </div>
+
+        <div class="sprint-form-group">
+          <label>SELECT FILES</label>
+          <div class="file-drop-zone" id="generalFileDropZone">
+            <input type="file" id="generalFileInput" class="file-hidden-input" multiple required>
+            <i class="fa-solid fa-file-arrow-up file-drop-icon"></i>
+            <span class="file-drop-title">Choose documents, archives or schema models</span>
+            <span class="file-drop-sub">Supported: .pdf, .zip, .sql, .json, .png</span>
+            <div class="file-selected-list" id="generalSelectedFilesList"></div>
+          </div>
+        </div>
+
+        <div class="sprint-modal-actions">
+          <button type="button" class="btn-sprint-cancel btn-modal-cancel">Cancel</button>
+          <button type="submit" class="btn-sprint-dispatch">Store Document</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: PROVISION NEW EMPLOYEE -->
+  <div class="modal-overlay" id="employeeModal">
+    <div class="modal-box modal-sprint-task">
+      <div class="sprint-modal-header">
+        <h3 class="sprint-modal-title">
+          <i class="fa-solid fa-user-plus cyan-plus-icon"></i> Provision New Employee
+        </h3>
+        <button class="btn-sprint-close btn-close-modal" id="closeEmployeeModalBtn">&times;</button>
+      </div>
+
+      <form id="newEmployeeForm">
+        <div class="sprint-form-group">
+          <label for="empNameInput">FULL NAME</label>
+          <input type="text" id="empNameInput" class="sprint-input" placeholder="e.g. Elena Vance" required>
+        </div>
+
+        <div class="sprint-form-group">
+          <label for="empEmailInput">WORK EMAIL</label>
+          <input type="email" id="empEmailInput" class="sprint-input" placeholder="e.g. elena@acme.corp" required>
+        </div>
+
+        <div class="sprint-form-row">
+          <div class="sprint-form-group">
+            <label for="empRoleInput">ROLE / RBAC CLEARANCE</label>
+            <select id="empRoleInput" class="sprint-select">
+              <option value="Contributor (ROLE_USER)" selected>Contributor (ROLE_USER)</option>
+              <option value="Manager (ROLE_MANAGER)">Team Manager (ROLE_MANAGER)</option>
+              <option value="Admin (ROLE_ADMIN)">Administrator (ROLE_ADMIN)</option>
+            </select>
+          </div>
+
+          <div class="sprint-form-group">
+            <label for="empTenantIdInput">TENANT ID</label>
+            <input type="text" id="empTenantIdInput" class="sprint-input mono-font" value="#TENANT-0097-ALPHA" readonly>
+          </div>
+        </div>
+
+        <div class="sprint-modal-actions">
+          <button type="button" class="btn-sprint-cancel btn-modal-cancel" id="cancelEmployeeModalBtn">Cancel</button>
+          <button type="submit" class="btn-sprint-dispatch">Save Employee</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 5: ITEM FILES MANAGER -->
+  <div class="modal-overlay" id="itemFilesModal">
+    <div class="modal-box modal-sprint-task modal-item-files">
+      <div class="sprint-modal-header">
+        <h3 class="sprint-modal-title">
+          <i class="fa-solid fa-paperclip cyan-plus-icon"></i> Manage Attachments: <span id="itemFilesModalTitle">Target</span>
+        </h3>
+        <button class="btn-sprint-close btn-close-modal">&times;</button>
+      </div>
+
+      <div class="sprint-form-group">
+        <label>ATTACH NEW FILE TO THIS ITEM</label>
+        <div class="file-drop-zone" id="itemDirectFileDropZone">
+          <input type="file" id="itemDirectFileInput" class="file-hidden-input" multiple>
+          <i class="fa-solid fa-cloud-arrow-up file-drop-icon"></i>
+          <span class="file-drop-title">Drop files here to immediately attach</span>
+          <span class="file-drop-sub">PDF, SQL, ZIP, PNG, LOG</span>
+        </div>
+      </div>
+
+      <div class="sprint-form-group">
+        <label>EXISTING ATTACHED DOCUMENTS</label>
+        <div class="item-existing-files-list" id="itemExistingFilesList"></div>
+      </div>
+
+      <div class="sprint-modal-actions">
+        <button type="button" class="btn-sprint-dispatch btn-close-modal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: UNIVERSAL DELETION CONFIRMATION -->
+  <div class="modal-overlay" id="deleteConfirmModal">
+    <div class="modal-box modal-delete-confirm">
+      <div class="delete-icon-ring">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 class="delete-confirm-title" id="deleteConfirmTitle">Confirm Deletion</h3>
+      <p class="delete-confirm-desc" id="deleteConfirmMessage">
+        Are you sure you want to permanently delete this item from the isolated tenant workspace?
+      </p>
+      <div class="delete-modal-actions">
+        <button type="button" class="btn-sprint-cancel" id="btnCancelDelete">Cancel</button>
+        <button type="button" class="btn-confirm-delete" id="btnExecuteDelete">
+          <i class="fa-regular fa-trash-can"></i> Confirm Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 7: LIVE VIDEO MEETING ROOM -->
+  <div class="modal-overlay" id="videoRoomModal">
+    <div class="modal-box modal-video-room">
+      <div class="video-room-topbar">
+        <div class="room-indicator">
+          <span class="status-pulse-green"></span>
+          <span id="videoRoomCallTitle">Sprint Standup (Encrypted Peer Channel)</span>
+        </div>
+        <button class="btn-sprint-close btn-close-modal" id="btnCloseVideoRoom">&times;</button>
+      </div>
+
+      <div class="video-stage-grid">
+        <div class="video-tile active-speaker" id="speakerTile">
+          <div class="speaker-avatar-circle">AV</div>
+          <div class="tile-tag-name">Alex Vance (Presenter)</div>
+          <div class="speaking-pulse-wave"></div>
+        </div>
+        <div class="video-tile" id="participantTile">
+          <div class="speaker-avatar-circle cyan-tile">SJ</div>
+          <div class="tile-tag-name">Sarah Jenkins (Connected)</div>
+        </div>
+      </div>
+
+      <div class="video-dock-controls">
+        <button type="button" class="dock-btn" id="dockBtnMic" title="Toggle Microphone">
+          <i class="fa-solid fa-microphone"></i>
+        </button>
+        <button type="button" class="dock-btn" id="dockBtnCam" title="Toggle Camera">
+          <i class="fa-solid fa-video"></i>
+        </button>
+        <button type="button" class="dock-btn" id="dockBtnShare" title="Share Screen">
+          <i class="fa-solid fa-arrow-up-from-bracket"></i>
+        </button>
+        <button type="button" class="dock-btn dock-btn-danger" id="dockBtnLeave" title="Leave Conference">
+          <i class="fa-solid fa-phone-slash"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

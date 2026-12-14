@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>3D Task Kanban Board | Alpha Workspace</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="task.css">
+</head>
+<body class="stage-3d">
+
+  <!-- Floating Pill Navbar -->
+  <div class="floating-header-wrapper">
+    <header class="top-nav-pill">
+      <div class="brand-group">
+        <button class="mobile-toggle-btn" id="mobileMenuBtn" aria-label="Toggle Sidebar">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a href="dashboard.html" class="logo-box-pill" aria-label="Dashboard">
+          <i class="fa-solid fa-shapes"></i>
+        </a>
+        <div class="brand-title-wrap">
+          <span class="brand-title-text">Multi-Tenant <span class="cyan-accent">SaaS</span></span>
+          <span class="version-badge">V 4.09 3D</span>
+        </div>
+      </div>
+
+      <nav class="center-links">
+        <a href="dashboard.html" class="pill-nav-item">Dashboard</a>
+        <a href="task.html" class="pill-nav-item active">Tasks Board</a>
+        <a href="employee.html" class="pill-nav-item">Employees</a>
+        <a href="setting.html" class="pill-nav-item">Settings</a>
+      </nav>
+
+      <div class="nav-actions-pill">
+        <div class="cluster-status-chip">
+          <span class="status-pulse-green"></span>
+          <span>Cluster: <strong>Isolated</strong></span>
+        </div>
+        <a href="dashboard.html" class="btn-return-workspace">
+          <i class="fa-solid fa-arrow-left"></i> Workspace
+        </a>
+      </div>
+    </header>
+  </div>
+
+  <!-- App Layout: Left Sidebar + Right 3D Board Canvas -->
+  <div class="app-layout">
+    
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- LEFT SIDEBAR DASHBOARD -->
+    <aside class="sidebar-dark" id="appSidebar">
+      
+      <!-- Tenant Workspace Box -->
+      <div class="workspace-picker">
+        <div class="workspace-avatar">α</div>
+        <div class="workspace-details">
+          <span class="workspace-name">Alpha Workspace</span>
+          <span class="workspace-tier"><span class="pulse-green"></span> ENTERPRISE TIER</span>
+        </div>
+        <button class="btn-picker-arrow" aria-label="Workspace Dropdown">
+          <i class="fa-solid fa-up-down"></i>
+        </button>
+      </div>
+
+      <!-- Quick Action Button -->
+      <button class="btn-sidebar-create" id="sidebarAddTaskBtn">
+        <i class="fa-solid fa-plus"></i> New Task
+      </button>
+
+      <!-- Sidebar Navigation Menu -->
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-tab">
+          <i class="fa-solid fa-house"></i>
+          <span>Dashboard Overview</span>
+        </a>
+        <a href="task.html" class="nav-tab active">
+          <i class="fa-solid fa-table-columns"></i>
+          <span>Kanban Board</span>
+          <span class="counter-badge" id="sidebarTaskCountBadge">0</span>
+        </a>
+        <a href="dashboard.html#projects" class="nav-tab">
+          <i class="fa-regular fa-folder"></i>
+          <span>Projects</span>
+          <span class="counter-badge">1</span>
+        </a>
+        <a href="employee.html" class="nav-tab">
+          <i class="fa-solid fa-users"></i>
+          <span>Employees &amp; Staff</span>
+        </a>
+        <a href="setting.html" class="nav-tab">
+          <i class="fa-solid fa-gear"></i>
+          <span>Tenant Settings</span>
+        </a>
+      </nav>
+
+      <!-- Bottom Sidebar Footers -->
+      <div class="sidebar-footer">
+        <a href="setting.html" class="help-link">
+          <i class="fa-regular fa-circle-question"></i>
+          <span>Help &amp; Documentation</span>
+        </a>
+
+        <div class="switch-workspace-box" onclick="window.location.href='setting.html'">
+          <div class="switch-icon">CW</div>
+          <div class="switch-info">
+            <span class="switch-title">Switch Workspace</span>
+            <span class="switch-sub">2 active nodes</span>
+          </div>
+          <i class="fa-solid fa-arrow-right-arrow-left switch-arrow"></i>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN 3D KANBAN BOARD CANVAS -->
+    <main class="main-canvas">
+      
+      <!-- Sub-Navbar Breadcrumbs & Search -->
+      <div class="workspace-subnav">
+        <div class="breadcrumbs">
+          <span class="crumb-parent">Company Alpha</span>
+          <i class="fa-solid fa-chevron-right crumb-sep"></i>
+          <span class="crumb-current">Sprint Kanban Pipeline</span>
+        </div>
+
+        <div class="subnav-actions">
+          <div class="board-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="taskSearchInput" placeholder="Filter tasks by name, project, or assignee...">
+          </div>
+
+          <button class="btn-add-task" id="openTaskModalBtn">
+            <i class="fa-solid fa-plus"></i> Create Task
+          </button>
+        </div>
+      </div>
+
+      <!-- Header Row -->
+      <div class="board-header-row">
+        <div class="board-title-group">
+          <div class="isolation-chip">
+            <span class="pulse-cyan"></span>
+            <span>TENANT SHARD: #0097-ALPHA &bull; 3D PERSPECTIVE VIEW</span>
+          </div>
+          <h1 class="board-title">Sprint Kanban &amp; Task Pipeline</h1>
+          <p class="board-subtitle">Drag and drop tasks between columns with sub-second state synchronization.</p>
+        </div>
+      </div>
+
+      <!-- 3D Stat Counters Grid -->
+      <div class="board-stats-grid">
+        <div class="stat-card-3d" data-tilt>
+          <div class="card-inner-3d">
+            <span class="stat-label">TOTAL PIPELINE TASKS</span>
+            <div class="stat-number" id="statTotalTasks">0</div>
+            <span class="stat-footer-text"><i class="fa-solid fa-list-check cyan-accent"></i> Synchronized</span>
+          </div>
+        </div>
+
+        <div class="stat-card-3d" data-tilt>
+          <div class="card-inner-3d">
+            <span class="stat-label">IN PROGRESS</span>
+            <div class="stat-number text-cyan" id="statInProgressTasks">0</div>
+            <span class="stat-footer-text"><i class="fa-solid fa-spinner fa-spin"></i> Active sprint execution</span>
+          </div>
+        </div>
+
+        <div class="stat-card-3d" data-tilt>
+          <div class="card-inner-3d">
+            <span class="stat-label">COMPLETED</span>
+            <div class="stat-number text-green" id="statCompletedTasks">0</div>
+            <span class="stat-footer-text"><i class="fa-solid fa-circle-check"></i> Quality verified</span>
+          </div>
+        </div>
+
+        <div class="stat-card-3d" data-tilt>
+          <div class="card-inner-3d">
+            <span class="stat-label">HIGH PRIORITY SLA</span>
+            <div class="stat-number text-red" id="statHighPriorityTasks">0</div>
+            <span class="stat-footer-text"><i class="fa-solid fa-triangle-exclamation"></i> Immediate action</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Column 3D Kanban Board Grid -->
+      <div class="kanban-grid-wrapper" id="kanbanBoardGrid">
+        
+        <!-- Column 1: To Do -->
+        <section class="kanban-col-3d" data-col-status="To Do">
+          <div class="col-head">
+            <div class="col-head-left">
+              <span class="col-dot dot-yellow"></span>
+              <h2>To Do</h2>
+            </div>
+            <span class="col-badge" id="badge-todo">0</span>
+          </div>
+          <div class="kanban-dropzone" id="zone-todo"></div>
+        </section>
+
+        <!-- Column 2: In Progress -->
+        <section class="kanban-col-3d" data-col-status="In Progress">
+          <div class="col-head">
+            <div class="col-head-left">
+              <span class="col-dot dot-cyan"></span>
+              <h2>In Progress</h2>
+            </div>
+            <span class="col-badge" id="badge-inprogress">0</span>
+          </div>
+          <div class="kanban-dropzone" id="zone-inprogress"></div>
+        </section>
+
+        <!-- Column 3: Under Review -->
+        <section class="kanban-col-3d" data-col-status="Under Review">
+          <div class="col-head">
+            <div class="col-head-left">
+              <span class="col-dot dot-purple"></span>
+              <h2>Under Review</h2>
+            </div>
+            <span class="col-badge" id="badge-underreview">0</span>
+          </div>
+          <div class="kanban-dropzone" id="zone-underreview"></div>
+        </section>
+
+        <!-- Column 4: Completed -->
+        <section class="kanban-col-3d" data-col-status="Completed">
+          <div class="col-head">
+            <div class="col-head-left">
+              <span class="col-dot dot-green"></span>
+              <h2>Completed</h2>
+            </div>
+            <span class="col-badge" id="badge-completed">0</span>
+          </div>
+          <div class="kanban-dropzone" id="zone-completed"></div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal: Create New Task -->
+  <div class="modal-overlay" id="taskModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <i class="fa-solid fa-list-check cyan-accent"></i> Create New Task
+        </h3>
+        <button class="btn-close-modal" id="closeTaskModalBtn" aria-label="Close Modal">&times;</button>
+      </div>
+
+      <form id="createTaskForm">
+        <div class="form-group">
+          <label for="inputTaskTitle">Task Title</label>
+          <input type="text" id="inputTaskTitle" placeholder="e.g. Implement WebSocket SSL handshake" required>
+        </div>
+
+        <div class="form-group">
+          <label for="inputTaskProject">Assign to Project</label>
+          <input type="text" id="inputTaskProject" placeholder="e.g. Core Microservices Gateway" value="Core Microservices Gateway" required>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="inputTaskAssignee">Assignee</label>
+            <input type="text" id="inputTaskAssignee" placeholder="e.g. Alex Vance" value="Alex Vance" required>
+          </div>
+          <div class="form-group">
+            <label for="inputTaskPriority">Priority</label>
+            <select id="inputTaskPriority">
+              <option value="High Priority">High Priority</option>
+              <option value="Medium Priority" selected>Medium Priority</option>
+              <option value="Low Priority">Low Priority</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inputTaskStatus">Initial Column</label>
+          <select id="inputTaskStatus">
+            <option value="To Do">To Do</option>
+            <option value="In Progress" selected>In Progress</option>
+            <option value="Under Review">Under Review</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" id="cancelTaskModalBtn">Cancel</button>
+          <button type="submit" class="btn-submit">Add to Pipeline</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="task.js"></script>
+</body>
+</html>
